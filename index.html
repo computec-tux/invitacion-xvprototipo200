@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XV Michelle - Royal Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        .font-royal { font-family: 'Cinzel', serif; }
+        .font-cursive { font-family: 'Great Vibes', cursive; }
+        .font-body { font-family: 'Montserrat', sans-serif; }
+
+        .royal-bg { background: radial-gradient(circle, #ffffff 0%, #fff5f8 100%); }
+
+        .peel-sparkle {
+            animation: peel-off 1.2s forwards cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        @keyframes peel-off {
+            0% { transform: scale(1); }
+            100% { transform: scale(3) translateY(-600px) rotate(-20deg); opacity: 0; }
+        }
+
+        .fade-in-card {
+            animation: cardReveal 1.5s ease-out forwards;
+        }
+        @keyframes cardReveal {
+            from { opacity: 0; transform: scale(0.95); filter: blur(10px); }
+            to { opacity: 1; transform: scale(1); filter: blur(0); }
+        }
+    </style>
+</head>
+<body class="royal-bg font-body text-gray-800 antialiased overflow-hidden">
+
+    <div id="portada" class="fixed inset-0 z-50 flex items-center justify-center bg-[#faf9f6] transition-opacity duration-700">
+        <div class="relative w-[85%] h-[80%] max-w-sm rounded-[2rem] overflow-hidden shadow-2xl border-[6px] border-white">
+            <img src="img/img.jpg" alt="Michelle" class="w-full h-full object-cover">
+            
+            <div class="absolute inset-0 flex items-center justify-center bg-black/5">
+                <button id="openBtn" class="w-24 h-24 bg-white/95 rounded-full shadow-2xl border-2 border-amber-100 flex flex-col items-center justify-center transition-all active:scale-90">
+                    <span class="text-2xl">👑</span>
+                    <span class="font-royal text-[9px] tracking-[0.2em] text-amber-600 font-bold mt-1">ENTRAR</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="info" class="hidden min-h-screen flex-col items-center justify-center p-8 text-center relative overflow-hidden">
+        
+        <div id="textCard" class="space-y-8 z-10 max-w-md w-full p-8 rounded-[2.5rem] border border-amber-100 bg-white/80 backdrop-blur-md shadow-xl opacity-0">
+            <p class="font-royal text-[10px] tracking-[0.5em] text-amber-600 uppercase">La Princesa</p>
+            <h1 class="font-cursive text-6xl text-gray-800">Michelle</h1>
+            
+            <div class="flex items-center justify-center gap-2 py-2">
+                <span class="text-amber-400">✦</span>
+                <div class="w-12 h-[0.5px] bg-amber-200"></div>
+                <span class="text-amber-400">✦</span>
+            </div>
+
+            <p class="font-body text-sm italic text-gray-500 leading-relaxed px-4">
+                "Un sueño que se hace realidad, una noche mágica que comienza contigo."
+            </p>
+
+            <div class="space-y-8 pt-4">
+                <div class="border-y border-amber-50 py-4">
+                    <p class="font-royal text-[9px] tracking-widest text-amber-700 mb-2 uppercase font-bold">Gran Baile</p>
+                    <p class="text-xl font-semibold text-gray-700 tracking-tight">15 de Octubre, 2026</p>
+                    <p class="text-xs text-amber-500 mt-1 uppercase tracking-widest">20:00 Horas</p>
+                </div>
+
+                <div>
+                    <p class="font-royal text-[9px] tracking-widest text-amber-700 mb-2 uppercase font-bold">Lugar</p>
+                    <p class="text-xl text-gray-700 font-medium">Salón de Eventos</p>
+                    <p class="text-sm text-gray-500 italic">Tuxtla Gutiérrez, Chiapas</p>
+                </div>
+            </div>
+
+            <p class="font-cursive text-3xl text-amber-700 pt-6">¡Te esperamos!</p>
+        </div>
+    </div>
+
+    <script>
+        const magicSound = new Audio('brillos.mp3');
+        const openBtn = document.getElementById('openBtn');
+        const portada = document.getElementById('portada');
+        const info = document.getElementById('info');
+        const textCard = document.getElementById('textCard');
+
+        openBtn.addEventListener('click', () => {
+            magicSound.play().catch(e => console.log("Audio manual requerido"));
+
+            // --- LLUVIA DE BRILLOS MASIVA ---
+            const count = 200;
+            const defaults = {
+                origin: { y: 0.7 },
+                colors: ['#FFE15D', '#FFB6C1', '#FFFFFF', '#D4AF37'],
+                shapes: ['star'],
+                blur: true
+            };
+
+            function fire(particleRatio, opts) {
+                confetti({
+                    ...defaults,
+                    ...opts,
+                    particleCount: Math.floor(count * particleRatio)
+                });
+            }
+
+            // Disparos desde varios ángulos
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+
+            // Ráfaga lateral extra
+            setTimeout(() => {
+                confetti({
+                    particleCount: 100,
+                    angle: 60,
+                    spread: 70,
+                    origin: { x: 0 },
+                    colors: ['#D4AF37', '#FFFFFF']
+                });
+                confetti({
+                    particleCount: 100,
+                    angle: 120,
+                    spread: 70,
+                    origin: { x: 1 },
+                    colors: ['#D4AF37', '#FFFFFF']
+                });
+            }, 200);
+
+            // --- ANIMACIÓN DE TRANSICIÓN ---
+            openBtn.classList.add('peel-sparkle');
+            
+            setTimeout(() => {
+                portada.classList.add('opacity-0');
+                setTimeout(() => {
+                    portada.style.display = 'none';
+                    info.style.display = 'flex';
+                    textCard.classList.add('fade-in-card');
+                    document.body.style.overflow = 'auto';
+                }, 700);
+            }, 500);
+        });
+    </script>
+</body>
+</html>
